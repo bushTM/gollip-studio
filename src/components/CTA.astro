@@ -1,0 +1,11 @@
+---
+const { title = 'Have an idea? Hop in.', copy = 'Tell us what you have in mind. We’ll help you figure out a good next step.' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <p class="eyebrow">GOT A GOOD ONE?</p>
+    <h2>{title}</h2>
+    <p>{copy}</p>
+    <a class="button button-blue" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

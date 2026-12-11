@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CTA from '../../components/CTA.astro';
+const items = [
+ {n:'01', title:'Website design', desc:'A clear layout and a look that feels right for your business.', href:'/services/web-design/', tags:['Page layouts','Colours and type','Mobile-friendly design']},
+ {n:'02', title:'Website development', desc:'A working website that looks good and is easy to use.', href:'/services/web-development/', tags:['Website build','Mobile-friendly','Basic SEO setup']},
+ {n:'03', title:'Website redesign', desc:'A fresh look and a better experience for your existing website.', href:'/services/website-redesign/', tags:['Fresh design','Clearer pages','Mobile improvements']}
+];
+---
+<SiteLayout title="Services — Gollip Studio" description="Website design, website development and website redesign by Gollip Studio.">
+  <section class="page-hero wrap"><p class="eyebrow">OUR SERVICES</p><h1>A little creativity. <span class="highlight">A lot of thoughtful work.</span></h1><p>We design and build websites that feel right for your business and make things easy for your visitors.</p></section>
+  <section class="page-section section-muted"><div class="wrap"><div class="service-list">{items.map((item)=><article class="service-row"><div class="service-index">{item.n}</div><div class="service-main"><h2>{item.title}</h2><p>{item.desc}</p><ul class="tag-list">{item.tags.map(tag=><li>{tag}</li>)}</ul></div><a class="round-arrow" href={item.href} aria-label={`Explore ${item.title}`}>↗</a></article>)}</div></div></section>
+  <section class="page-section"><div class="wrap split-note"><div><p class="eyebrow">WHAT TO EXPECT</p><h2>Clear steps. No confusing words.</h2></div><p>We'll talk through what you need, agree on the work and price before starting, then keep you involved as much or as little as you like. Every project is shaped around its own needs.</p></div></section>
+  <section class="page-section section-muted"><div class="wrap two-column"><div><p class="eyebrow">AFTER LAUNCH</p><h2>Need a hand keeping it up to date?</h2></div><div><p>Optional website maintenance is available. It can cover small text and image updates. New pages, bigger changes and new features are quoted separately.</p><p>Hosting and domain accounts stay in your name, and we'll help with setup as agreed.</p></div></div></section>
+  <CTA title="Not sure what you need yet?" copy="Tell us about your idea and we'll help you find a good starting point." />
+</SiteLayout>

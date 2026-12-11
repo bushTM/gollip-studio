@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'; import { getCollection } from 'astro:content'; import CTA from '../../components/CTA.astro';
+const projects = await getCollection('projects');
+---
+<SiteLayout title="Selected Work — Gollip Studio" description="A look at selected website design concepts and projects from Gollip Studio.">
+<section class="page-hero wrap"><p class="eyebrow">SELECTED WORK</p><h1>Little ideas. <span class="highlight">Thoughtfully made.</span></h1><p>A closer look at the design thinking and details behind our work. Concepts are labelled honestly; no pretend client stories here.</p></section>
+<section class="page-section section-muted"><div class="wrap project-grid">{projects.map((project)=><a class="project-card" href={`/work/${project.id}/`}><div class="project-art"><div class="mini-cafe"><span>slow mornings</span><strong>Good coffee.<br/>No rush.</strong><i>☕</i></div><span class="project-sticker">CONCEPT</span></div><div class="project-meta"><div><p class="eyebrow">{project.data.category}</p><h2>{project.data.title}</h2><p>{project.data.summary}</p></div><span class="round-arrow">↗</span></div></a>)}</div></section>
+<CTA title="Your project could be next." copy="Tell us what you’re working on and let’s give it a thoughtful online home." />
+</SiteLayout>

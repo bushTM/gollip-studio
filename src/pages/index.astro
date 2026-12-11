@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTA from '../components/CTA.astro';
+import { getCollection } from 'astro:content';
+const projects = await getCollection('projects', ({ data }) => data.featured);
+const services = [
+  { title: 'Website design', text: 'A clear, good-looking website shaped around your business.', color: 'pink', href: '/services/web-design/' },
+  { title: 'Website development', text: 'A website that works smoothly on phones, tablets and computers.', color: 'blue', href: '/services/web-development/' },
+  { title: 'Website redesign', text: 'A fresh look for a website that needs a little love.', color: 'yellow', href: '/services/website-redesign/' }
+];
+const types = [
+  { title: 'Portfolio websites', text: 'Put your work in the spotlight.', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85', href: '/website-types/#portfolio' },
+  { title: 'Business websites', text: 'Give your business a place to grow online.', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85', href: '/website-types/#business' },
+  { title: 'Personal websites', text: 'Tell people who you are and what you do.', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85', href: '/website-types/#personal' }
+];
+const steps = [
+  { n: '1', title: 'Chat', text: 'You tell us the idea.', color: 'pink' },
+  { n: '2', title: 'Design', text: 'We shape the look together.', color: 'yellow' },
+  { n: '3', title: 'Build', text: 'We bring it to life.', color: 'blue' },
+  { n: '4', title: 'Launch', text: 'Your website goes live.', color: 'pink' }
+];
+---
+<SiteLayout title="Gollip Studio — Websites that make your business easy to remember." description="Thoughtful website design, development and redesign for businesses, creators and people with ideas.">
+  <section class="hero">
+    <div class="hero-doodles" aria-hidden="true">
+      <span class="doodle squiggle pink d1">∿</span><span class="doodle dash yellow d2"></span><span class="doodle squiggle yellow d3">〰</span>
+      <span class="doodle dash blue d4"></span><span class="doodle squiggle pink d5">〜</span><span class="doodle dash pink d6"></span>
+      <span class="doodle squiggle blue d7">∿</span><span class="doodle dash yellow d8"></span><span class="doodle squiggle pink d9">〰</span>
+    </div>
+    <div class="hero-content wrap">
+      <h1>Websites that make your<br class="desktop-break" /> business <span class="highlight">easy to remember.</span></h1>
+      <p class="hero-copy">Simple, thoughtful websites and landing pages, made to fit you.</p>
+      <a class="button button-blue" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="services-strip section-muted">
+    <div class="wrap">
+      <SectionHeading title="What we make" />
+      <div class="service-teasers">
+        {services.map((service) => <a class={`service-teaser line-${service.color}`} href={service.href}><h3>{service.title}</h3><p>{service.text}</p><span class="teaser-arrow" aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="type-preview-section page-section">
+    <div class="wrap">
+      <div class="section-heading section-heading-row"><div><p class="eyebrow">MADE FOR ALL SORTS</p><h2>What kind of website do you need?</h2></div><a class="text-link" href="/website-types/">See all website types ↗</a></div>
+      <div class="type-preview-grid">
+        {types.map((type) => <a class="type-preview-card" href={type.href}><img src={type.image} alt="" loading="lazy"/><div><h3>{type.title}</h3><p>{type.text}</p></div><span aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="process-strip section-white">
+    <div class="wrap">
+      <SectionHeading title="How it works" />
+      <div class="steps-grid">
+        {steps.map((step) => <div class="step"><div class="step-title"><span class={`step-number ${step.color}`}>{step.n}</span><h3>{step.title}</h3></div><p>{step.text}</p></div>)}
+      </div>
+      <a class="text-link" href="/process/">See how a project comes together <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="concept-section section-muted">
+    <div class="wrap">
+      <SectionHeading eyebrow="A LITTLE DESIGN PLAY" title="A peek at our work" copy="A concept website made to show how a simple idea can become a thoughtful online space." />
+      {projects.map((project) => <a class="concept-preview" href={`/work/${project.id}/`} aria-label={`View ${project.data.title} concept project`}>
+        <div class="concept-top"><span>{project.data.title.toLowerCase()}</span><span class="concept-tag">CONCEPT PROJECT</span></div>
+        <div class="concept-bottom"><span>Good coffee.<br/>No rush.</span><span class="coffee-mark" aria-hidden="true">☕</span></div>
+        <span class="concept-link">View project <span aria-hidden="true">↗</span></span>
+      </a>)}
+      <a class="text-link work-link" href="/work/">Explore our work <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <CTA title="Have an idea? Let's make it happen." copy="Tell us what you have in mind. We'll help you figure out a good next step." />
+</SiteLayout>

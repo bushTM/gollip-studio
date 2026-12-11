@@ -1,0 +1,104 @@
+
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CTA from '../components/CTA.astro';
+
+const stages = [
+  [
+    "01",
+    "Say hello",
+    "Tell us what you have in mind.",
+    "Share a little about your business, what you need and what you want your website to do."
+  ],
+  [
+    "02",
+    "Plan the project",
+    "We agree on what's needed.",
+    "We'll talk through the pages and features, then send a clear price and outline of what's included."
+  ],
+  [
+    "03",
+    "Get started",
+    "Everything is agreed before work begins.",
+    "Once the quote and contract are approved, the first 50% payment is made and we get started."
+  ],
+  [
+    "04",
+    "Design together",
+    "We shape the look and feel.",
+    "We share the design, hear your feedback and make the agreed changes before building."
+  ],
+  [
+    "05",
+    "Build and check",
+    "We bring the website to life.",
+    "We build the agreed pages and check the website on phones, tablets and computers."
+  ],
+  [
+    "06",
+    "Hand it over",
+    "Your website is ready to go.",
+    "We complete the agreed handover. The remaining payment follows the terms in your contract."
+  ],
+  [
+    "07",
+    "Stay in touch",
+    "We're here after launch.",
+    "We'll check in around one to three months after delivery to see how things are going."
+  ]
+];
+---
+
+<SiteLayout
+  title="Process — Gollip Studio"
+  description="See how a Gollip Studio website project goes from first conversation to launch."
+>
+
+  <section class="page-hero wrap">
+    <p class="eyebrow">HOW WE WORK</p>
+
+    <h1>
+      From your first idea
+      <span class="highlight">to launch day.</span>
+    </h1>
+
+    <p>
+      You'll know what's happening, what's included and what comes next.
+    </p>
+  </section>
+
+  <section class="page-section section-muted">
+    <div class="wrap process-list">
+      {stages.map((s) => (
+        <article class="process-row">
+          <span class="process-num">{s[0]}</span>
+
+          <div>
+            <p class="eyebrow">{s[1]}</p>
+            <h2>{s[2]}</h2>
+            <p>{s[3]}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="wrap split-note">
+      <div>
+        <p class="eyebrow">WORKING TOGETHER</p>
+        <h2>As involved as you want to be.</h2>
+      </div>
+
+      <p>
+        Want to be part of every design decision? Great.
+        Prefer to share the brief and let us take care of the details?
+        That works too. We'll agree on feedback and approvals
+        before the project begins.
+      </p>
+    </div>
+  </section>
+
+  <CTA title="Ready to get started?" />
+
+</SiteLayout>

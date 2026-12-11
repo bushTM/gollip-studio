@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Let's Talk — Gollip Studio" description="Tell Gollip Studio a little about your website idea and what you need.">
+<section class="page-hero wrap"><p class="eyebrow">LET'S TALK</p><h1>Got an idea? <span class="highlight">Let's make it happen.</span></h1><p>Tell us a little about what you need. A rough idea is more than enough to get started.</p></section>
+<section class="page-section section-muted"><div class="wrap contact-layout"><div class="contact-aside"><h2>Start with the basics.</h2><p>We'll read through your message and work out the best next step together.</p><p class="small-note">This form is a preview and is not connected to email yet. Your message will not be sent.</p></div>
+<form class="project-form" id="project-form">
+<fieldset><legend>A little about you</legend><div class="form-grid"><label>Your name<input name="name" autocomplete="name" required /></label><label>Email address<input name="email" type="email" autocomplete="email" required /></label><label>Business or brand <span>(optional)</span><input name="business" autocomplete="organization" /></label><label>Current website <span>(optional)</span><input name="website" type="url" placeholder="https://" /></label></div></fieldset>
+<fieldset><legend>About your website</legend><label>What kind of website do you need?<select name="projectType" id="project-type" required><option value="">Choose one</option><option>Business website</option><option>Portfolio website</option><option>Personal website</option><option>Agency website</option><option>Restaurant or café website</option><option>Healthcare website</option><option>Photography website</option><option>Education website</option><option>Event website</option><option>Landing page</option><option>Starter website</option><option>Website redesign</option><option>Something else</option><option>Not sure yet</option></select></label><label>Tell us a little about your idea<textarea name="message" rows="5" required placeholder="What does your business do, and what would you like your website to help with?"></textarea></label></fieldset>
+<fieldset><legend>A couple more details <span>(optional)</span></legend><div class="form-grid"><label>Approximate budget <span>(optional)</span><input name="budget" placeholder="Not sure yet" /></label><label>When would you like to start?<select name="timeline"><option value="">No fixed date</option><option>As soon as possible</option><option>Within a month</option><option>Within 1–3 months</option><option>Later</option></select></label></div></fieldset>
+<button class="button button-blue" type="submit">Check my message <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite">Preview only. Nothing is sent or stored.</p>
+</form></div></section>
+<script>
+ const form = document.querySelector<HTMLFormElement>('#project-form');
+ const status = document.querySelector<HTMLElement>('#form-status');
+ const typeSelect = document.querySelector<HTMLSelectElement>('#project-type');
+ const selectedType = new URLSearchParams(window.location.search).get('type');
+ if (selectedType && typeSelect) {
+   const option = [...typeSelect.options].find((item) => item.text.toLowerCase() === selectedType.toLowerCase());
+   if (option) typeSelect.value = option.value;
+ }
+ form?.addEventListener('submit', (event) => {
+   event.preventDefault();
+   if (!form.reportValidity()) return;
+   if (status) status.textContent = 'Your message looks ready. This form is not connected yet, so it has not been sent.';
+ });
+</script>
+</SiteLayout>

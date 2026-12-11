@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'; import { getCollection, render } from 'astro:content'; import CTA from '../../components/CTA.astro';
+export async function getStaticPaths() { const projects = await getCollection('projects'); return projects.map(project => ({ params: { slug: project.id }, props: { project } })); }
+const { project } = Astro.props; const { Content } = await render(project);
+---
+<SiteLayout title={`${project.data.title} — Gollip Studio`} description={project.data.summary}>
+<section class="page-hero wrap"><p class="eyebrow">{project.data.status === 'concept' ? 'SELF-INITIATED CONCEPT' : 'SELECTED PROJECT'}</p><h1>{project.data.title}<span class="highlight">.</span></h1><p>{project.data.summary}</p><span class="project-type">{project.data.projectType} · {project.data.year}</span></section>
+<section class="page-section section-muted"><div class="wrap"><div class="concept-preview concept-detail"><div class="concept-top"><span>slow mornings</span><span class="concept-tag">A FICTIONAL CAFÉ</span></div><div class="concept-bottom"><span>Good coffee.<br/>No rush.</span><span class="coffee-mark">☕</span></div></div><div class="prose"><Content /></div></div></section>
+<CTA title="Have a concept of your own?" />
+</SiteLayout>

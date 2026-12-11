@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CTA from '../../components/CTA.astro';
+const types = [
+  { id:'portfolio', title:'Portfolio websites', desc:'Show your projects, skills and creative work.', img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85', alt:'Creative workspace with a laptop', tag:'For creatives and professionals' },
+  { id:'personal', title:'Personal websites', desc:'Introduce yourself, share what you do and make it easy to get in touch.', img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85', alt:'Portrait for a personal profile website', tag:'For individuals and personal brands' },
+  { id:'business', title:'Business websites', desc:'Explain what your business offers and help customers take the next step.', img:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85', alt:'Bright modern business workspace', tag:'For local and growing businesses' },
+  { id:'agency', title:'Agency websites', desc:'Present your services, projects and the way you work.', img:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85', alt:'Creative studio workspace', tag:'For studios and service providers' },
+  { id:'restaurant', title:'Restaurant and café websites', desc:'Share your menu, location, opening hours and booking details.', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85', alt:'Restaurant dining space', tag:'For cafés and food businesses' },
+  { id:'healthcare', title:'Healthcare websites', desc:'Help visitors understand your services and find the information they need.', img:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85', alt:'Clean modern dental clinic interior', tag:'For clinics and practices' },
+  { id:'photography', title:'Photography websites', desc:'Let your photographs take centre stage with a clean online gallery.', img:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85', alt:'Camera ready for a photography session', tag:'For photographers and visual artists' },
+  { id:'education', title:'Education websites', desc:'Share courses, classes, programmes and useful learning information.', img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85', alt:'Students learning in a classroom', tag:'For tutors and learning centres' },
+  { id:'events', title:'Event websites', desc:'Give people the details they need about an event, schedule or registration.', img:'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85', alt:'People attending a live event', tag:'For events and organisers' },
+  { id:'landing-pages', title:'Landing pages', desc:'One focused page for a new idea, service, launch or campaign.', img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85', alt:'Website analytics displayed on a screen', tag:'For launches and campaigns' },
+  { id:'starter', title:'Starter websites', desc:'A simple first website with the key information your audience needs.', img:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85', alt:'Simple bright office interior', tag:'For new businesses and ideas' },
+  { id:'custom', title:'Custom websites', desc:'A website planned around your own pages, style and needs.', img:'https://images.unsplash.com/photo-1559028006-448665bd7c7f?auto=format&fit=crop&w=1200&q=85', alt:'Design planning with sketches and notes', tag:'For something a little different' }
+];
+---
+<SiteLayout title="Website Types — Gollip Studio" description="Explore portfolio, personal, business, restaurant, healthcare and other website styles Gollip Studio can design and build.">
+  <section class="page-hero wrap"><p class="eyebrow">WEBSITE TYPES</p><h1>Whatever you're building, <span class="highlight">let's give it a home online.</span></h1><p>From a simple personal page to a website for your business, here's a little inspiration for what's possible.</p></section>
+  <section class="page-section section-muted"><div class="wrap"><div class="website-type-grid">
+    {types.map((type) => <article class="website-type-card" id={type.id}><a href={`/contact/?type=${encodeURIComponent(type.title)}`} class="website-type-image"><img src={type.img} alt={type.alt} loading="lazy"/><span class="image-arrow" aria-hidden="true">↗</span></a><div class="website-type-copy"><p class="eyebrow">{type.tag}</p><h2>{type.title}</h2><p>{type.desc}</p><a class="text-link" href={`/contact/?type=${encodeURIComponent(type.title)}`}>I need something like this <span aria-hidden="true">↗</span></a></div></article>)}
+  </div></div></section>
+  <section class="page-section"><div class="wrap split-note"><div><p class="eyebrow">NOT SURE WHICH ONE?</p><h2>That's completely fine.</h2></div><p>Tell us a little about your idea. We'll help you work out what kind of website makes sense for you.</p></div></section>
+  <CTA title="Have something else in mind?" copy="Tell us what you need. We love a good idea." />
+</SiteLayout>
