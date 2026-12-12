@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://gollip-studio.netlify.app',
+  site: 'https://gollipstudio.netlify.app',
   output: 'static',
   integrations: [sitemap()],
   vite: {
